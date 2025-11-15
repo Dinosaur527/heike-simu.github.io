@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>黑客模拟器 - 选择语言</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Courier New', monospace; }
+        body { background: #000; color: #0f0; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; }
+        .container { text-align: center; max-width: 600px; }
+        h1 { font-size: 2.5rem; margin-bottom: 2rem; text-shadow: 0 0 10px #0f0; }
+        .intro { font-size: 1.1rem; margin-bottom: 2.5rem; line-height: 1.6; }
+        .lang-option { margin: 1rem 0 2rem; }
+        button { background: transparent; border: 2px solid #0f0; color: #0f0; padding: 15px 40px; font-size: 1.2rem; cursor: pointer; margin: 0 10px 15px; transition: all 0.3s; }
+        button:hover { background: #0f0; color: #000; box-shadow: 0 0 15px #0f0; }
+        .library-btn { margin-top: 1rem; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔴 HACK SIMULATOR 🔴</h1>
+        <div class="intro">
+            <p>模拟黑客打字效果，支持随机指令响应</p>
+            <p>输入任意内容 → 自动生成黑客风格指令流</p>
+            <p>按 ESC 退出当前模拟器，返回主界面</p>
+        </div>
+        <div class="lang-option">
+            <button onclick="window.location.href='chinese.html'">中文版本</button>
+            <button onclick="window.location.href='english.html'">English Version</button>
+        </div>
+        <button class="library-btn" onclick="window.location.href='command-library.html'">查看指令库</button>
+    </div>
+</body>
+</html>

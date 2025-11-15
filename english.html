@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Hack Simulator - English Version</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Courier New', monospace; }
+        body { background: #000; color: #0f0; height: 100vh; overflow: hidden; padding: 20px; }
+        .terminal { font-size: 1.1rem; line-height: 1.5; white-space: pre-wrap; }
+        .input-line { display: flex; }
+        .prompt { color: #0ff; }
+        input { background: transparent; border: none; color: #0f0; font-size: 1.1rem; outline: none; flex: 1; }
+        ::-webkit-input-placeholder { color: #0a0; opacity: 0.7; }
+    </style>
+</head>
+<body>
+    <div class="terminal" id="terminal"></div>
+    <div class="input-line">
+        <span class="prompt">> </span>
+        <input type="text" id="userInput" placeholder="Type anything and press Enter to trigger hack flow...">
+    </div>
+
+    <script>
+        const terminal = document.getElementById('terminal');
+        const userInput = document.getElementById('userInput');
+        // 完整英文指令库（含15条基础指令+10条酷指令）
+        const englishCommands = [
+            "Scanning local network...",
+            "Ports 80/443 are open",
+            "Admin privileges acquired",
+            "Reading system logs → No anomalies",
+            "Connecting to remote server 192.168.1.1",
+            "Downloading encrypted file → Decrypting...",
+            "Firewall rules bypassed",
+            "Database connected → Reading data",
+            "Generating random key: 8F7D2A9C",
+            "Clearing operation traces → Completed",
+            "Abnormal access detected → Blocked",
+            "Uploading logs to cloud server",
+            "Vulnerability scan completed → 3 critical flaws",
+            "Executing remote command: systemctl start sshd",
+            "Password dictionary generating... 75% completed",
+            // 新增酷指令
+            "Penetration test launched → Target responsive",
+            "Quantum encryption channel established → Secure transfer",
+            "Blockchain wallet hacked → Private key matched",
+            "Drone swarm controlled → Coordinate synchronized",
+            "Satellite signal invaded → Communication channel taken over",
+            "AI virus generated → Evasion rate 99.8%",
+            "Dark web node connected → Anonymous identity activated",
+            "3D map modeling → Target area panoramic scan",
+            "Ransomware deployed → Files encrypted successfully",
+            "Satellite positioning tracking → Accuracy ±1 meter"
+        ];
+
+        // 打字机效果
+        function typeText(text, delay = 50) {
+            return new Promise(resolve => {
+                let i = 0;
+                const interval = setInterval(() => {
+                    terminal.innerHTML += text[i];
+                    i++;
+                    if (i >= text.length) {
+                        clearInterval(interval);
+                        resolve();
+                    }
+                }, delay);
+            });
+        }
+
+        // 随机生成指令流
+        async function generateHackFlow() {
+            terminal.innerHTML = "";
+            const flowLength = Math.floor(Math.random() * 8) + 5; // 5-12 random commands
+            for (let i = 0; i < flowLength; i++) {
+                const randomCmd = englishCommands[Math.floor(Math.random() * englishCommands.length)];
+                await typeText(`[${new Date().toLocaleTimeString()}] ${randomCmd}\n`, 30);
+                await new Promise(resolve => setTimeout(resolve, 200));
+            }
+            terminal.innerHTML += "\n<prompt>> </prompt>";
+        }
+
+        // 回车触发指令流，ESC返回主界面
+        userInput.addEventListener('keydown', async (e) => {
+            if (e.key === 'Enter' && userInput.value.trim() !== "") {
+                terminal.innerHTML += userInput.value.trim() + "\n";
+                userInput.value = "";
+                await generateHackFlow();
+            }
+            if (e.key === 'Escape') window.location.href = 'index.html';
+        });
+
+        // 页面加载欢迎语
+        window.onload = async () => {
+            await typeText("=== English Hack Simulator Launched ===\n", 50);
+            await typeText("Type anything and press Enter to generate random hack flow\n", 30);
+            await typeText("Press ESC to exit\n\n", 30);
+        };
+    </script>
+</body>
+</html>

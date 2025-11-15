@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>黑客模拟器 - 指令库</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Courier New', monospace; }
+        body { background: #000; color: #0f0; min-height: 100vh; padding: 30px; }
+        .container { max-width: 1000px; margin: 0 auto; }
+        h1 { font-size: 2.2rem; margin-bottom: 2rem; text-shadow: 0 0 10px #0f0; border-bottom: 2px solid #0f0; padding-bottom: 1rem; }
+        .tab-container { display: flex; gap: 20px; margin-bottom: 2rem; }
+        .tab-btn { background: transparent; border: 2px solid #0f0; color: #0f0; padding: 10px 30px; font-size: 1.1rem; cursor: pointer; transition: all 0.3s; }
+        .tab-btn.active { background: #0f0; color: #000; box-shadow: 0 0 15px #0f0; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        .command-list { columns: 2; gap: 20px; line-height: 1.8; font-size: 1.05rem; }
+        .command-item { display: flex; align-items: center; }
+        .command-item::before { content: "▸"; color: #0ff; margin-right: 10px; }
+        .back-btn { margin-top: 3rem; background: transparent; border: 2px solid #0f0; color: #0f0; padding: 12px 35px; font-size: 1.1rem; cursor: pointer; transition: all 0.3s; }
+        .back-btn:hover { background: #0f0; color: #000; box-shadow: 0 0 15px #0f0; }
+        .cool-tag { color: #ff0; margin-left: 8px; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔧 黑客模拟器 - 指令库</h1>
+        <div class="tab-container">
+            <button class="tab-btn active" onclick="switchTab('chinese-tab')">中文指令</button>
+            <button class="tab-btn" onclick="switchTab('english-tab')">English Commands</button>
+        </div>
+
+        <!-- 中文指令库（含新增酷指令） -->
+        <div id="chinese-tab" class="tab-content active">
+            <h2 style="margin-bottom: 1.5rem; color: #0ff;">中文指令列表</h2>
+            <div class="command-list">
+                <div class="command-item">正在扫描本地网络...</div>
+                <div class="command-item">端口 80/443 已开放</div>
+                <div class="command-item">成功破解管理员权限</div>
+                <div class="command-item">读取系统日志 → 无异常</div>
+                <div class="command-item">连接远程服务器 192.168.1.1</div>
+                <div class="command-item">下载加密文件 → 解密中...</div>
+                <div class="command-item">防火墙规则已绕过</div>
+                <div class="command-item">数据库连接成功 → 读取数据</div>
+                <div class="command-item">生成随机密钥: 8F7D2A9C</div>
+                <div class="command-item">清除操作痕迹 → 完成</div>
+                <div class="command-item">检测到异常访问 → 已拦截</div>
+                <div class="command-item">正在上传日志到云服务器</div>
+                <div class="command-item">系统漏洞扫描完成 → 3 个高危漏洞</div>
+                <div class="command-item">执行远程命令: systemctl start sshd</div>
+                <div class="command-item">密码字典生成中... 已完成 75%</div>
+                <!-- 新增 10 条酷指令 -->
+                <div class="command-item">渗透测试启动 → 目标主机响应正常 <span class="cool-tag">[酷]</span></div>
+                <div class="command-item">量子加密通道已建立 → 传输安全 <span class="cool-tag">[酷]</span></div>
+                <div class="command-item">破解区块链钱包 → 私钥匹配成功 <span class="cool-tag">[酷]</span></div>
+                <div class="command-item">控制无人机群 → 坐标同步完成 <span class="cool-tag">[酷]</span></div>
+                <div class="command-item">入侵卫星信号 → 接管通信频道 <span class="cool-tag">[酷]</span></div>
+                <div class="command-item">AI 病毒生成 → 免杀率 99.8% <span class="cool-tag">[酷]</span></div>
+                <div class="command-item">暗网节点连接 → 匿名身份激活 <span class="cool-tag">[酷]</span></div>
+                <div class="command-item">三维地图建模 → 目标区域全景扫描 <span class="cool-tag">[酷]</span></div>
+                <div class="command-item">勒索病毒部署 → 文件加密完成 <span class="cool-tag">[酷]</span></div>
+                <div class="command-item">卫星定位追踪 → 精度 ±1 米 <span class="cool-tag">[酷]</span></div>
+            </div>
+        </div>
+
+        <!-- 英文指令库（含新增酷指令） -->
+        <div id="english-tab" class="tab-content">
+            <h2 style="margin-bottom: 1.5rem; color: #0ff;">English Commands List</h2>
+            <div class="command-list">
+                <div class="command-item">Scanning local network...</div>
+                <div class="command-item">Ports 80/443 are open</div>
+                <div class="command-item">Admin privileges acquired</div>
+                <div class="command-item">Reading system logs → No anomalies</div>
+                <div class="command-item">Connecting to remote server 192.168.1.1</div>
+                <div class="command-item">Downloading encrypted file → Decrypting...</div>
+                <div class="command-item">Firewall rules bypassed</div>
+                <div class="command-item">Database connected → Reading data</div>
+                <div class="command-item">Generating random key: 8F7D2A9C</div>
+                <div class="command-item">Clearing operation traces → Completed</div>
+                <div class="command-item">Abnormal access detected → Blocked</div>
+                <div class="command-item">Uploading logs to cloud server</div>
+                <div class="command-item">Vulnerability scan completed → 3 critical flaws</div>
+                <div class="command-item">Executing remote command: systemctl start sshd</div>
+                <div class="command-item">Password dictionary generating... 75% completed</div>
+                <!-- 新增 10 条酷指令 -->
+                <div class="command-item">Penetration test launched → Target responsive <span class="cool-tag">[Cool]</span></div>
+                <div class="command-item">Quantum encryption channel established → Secure transfer <span class="cool-tag">[Cool]</span></div>
+                <div class="command-item">Blockchain wallet hacked → Private key matched <span class="cool-tag">[Cool]</span></div>
+                <div class="command-item">Drone swarm controlled → Coordinate synchronized <span class="cool-tag">[Cool]</span></div>
+                <div class="command-item">Satellite signal invaded → Communication channel taken over <span class="cool-tag">[Cool]</span></div>
+                <div class="command-item">AI virus generated → Evasion rate 99.8% <span class="cool-tag">[Cool]</span></div>
+                <div class="command-item">Dark web node connected → Anonymous identity activated <span class="cool-tag">[Cool]</span></div>
+                <div class="command-item">3D map modeling → Target area panoramic scan <span class="cool-tag">[Cool]</span></div>
+                <div class="command-item">Ransomware deployed → Files encrypted successfully <span class="cool-tag">[Cool]</span></div>
+                <div class="command-item">Satellite positioning tracking → Accuracy ±1 meter <span class="cool-tag">[Cool]</span></div>
+            </div>
+        </div>
+
+        <button class="back-btn" onclick="window.location.href='index.html'">返回主界面</button>
+    </div>
+
+    <script>
+        // 切换中英文指令标签
+        function switchTab(tabId) {
+            const tabs = document.querySelectorAll('.tab-content');
+            const btns = document.querySelectorAll('.tab-btn');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            btns.forEach(btn => btn.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>

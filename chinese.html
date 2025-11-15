@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>黑客模拟器 - 中文版</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Courier New', monospace; }
+        body { background: #000; color: #0f0; height: 100vh; overflow: hidden; padding: 20px; }
+        .terminal { font-size: 1.1rem; line-height: 1.5; white-space: pre-wrap; }
+        .input-line { display: flex; }
+        .prompt { color: #0ff; }
+        input { background: transparent; border: none; color: #0f0; font-size: 1.1rem; outline: none; flex: 1; }
+        ::-webkit-input-placeholder { color: #0a0; opacity: 0.7; }
+    </style>
+</head>
+<body>
+    <div class="terminal" id="terminal"></div>
+    <div class="input-line">
+        <span class="prompt">> </span>
+        <input type="text" id="userInput" placeholder="输入任意内容，按回车触发黑客指令流...">
+    </div>
+
+    <script>
+        const terminal = document.getElementById('terminal');
+        const userInput = document.getElementById('userInput');
+        // 完整中文指令库（含15条基础指令+10条酷指令）
+        const chineseCommands = [
+            "正在扫描本地网络...",
+            "端口 80/443 已开放",
+            "成功破解管理员权限",
+            "读取系统日志 → 无异常",
+            "连接远程服务器 192.168.1.1",
+            "下载加密文件 → 解密中...",
+            "防火墙规则已绕过",
+            "数据库连接成功 → 读取数据",
+            "生成随机密钥: 8F7D2A9C",
+            "清除操作痕迹 → 完成",
+            "检测到异常访问 → 已拦截",
+            "正在上传日志到云服务器",
+            "系统漏洞扫描完成 → 3 个高危漏洞",
+            "执行远程命令: systemctl start sshd",
+            "密码字典生成中... 已完成 75%",
+            // 新增酷指令
+            "渗透测试启动 → 目标主机响应正常",
+            "量子加密通道已建立 → 传输安全",
+            "破解区块链钱包 → 私钥匹配成功",
+            "控制无人机群 → 坐标同步完成",
+            "入侵卫星信号 → 接管通信频道",
+            "AI 病毒生成 → 免杀率 99.8%",
+            "暗网节点连接 → 匿名身份激活",
+            "三维地图建模 → 目标区域全景扫描",
+            "勒索病毒部署 → 文件加密完成",
+            "卫星定位追踪 → 精度 ±1 米"
+        ];
+
+        // 打字机效果
+        function typeText(text, delay = 50) {
+            return new Promise(resolve => {
+                let i = 0;
+                const interval = setInterval(() => {
+                    terminal.innerHTML += text[i];
+                    i++;
+                    if (i >= text.length) {
+                        clearInterval(interval);
+                        resolve();
+                    }
+                }, delay);
+            });
+        }
+
+        // 随机生成指令流
+        async function generateHackFlow() {
+            terminal.innerHTML = "";
+            const flowLength = Math.floor(Math.random() * 8) + 5; // 5-12条随机指令
+            for (let i = 0; i < flowLength; i++) {
+                const randomCmd = chineseCommands[Math.floor(Math.random() * chineseCommands.length)];
+                await typeText(`[${new Date().toLocaleTimeString()}] ${randomCmd}\n`, 30);
+                await new Promise(resolve => setTimeout(resolve, 200));
+            }
+            terminal.innerHTML += "\n<prompt>> </prompt>";
+        }
+
+        // 回车触发指令流，ESC返回主界面
+        userInput.addEventListener('keydown', async (e) => {
+            if (e.key === 'Enter' && userInput.value.trim() !== "") {
+                terminal.innerHTML += userInput.value.trim() + "\n";
+                userInput.value = "";
+                await generateHackFlow();
+            }
+            if (e.key === 'Escape') window.location.href = 'index.html';
+        });
+
+        // 页面加载欢迎语
+        window.onload = async () => {
+            await typeText("=== 中文黑客模拟器已启动 ===\n", 50);
+            await typeText("输入任意内容按回车，生成随机黑客指令流\n", 30);
+            await typeText("按 ESC 退出\n\n", 30);
+        };
+    </script>
+</body>
+</html>
